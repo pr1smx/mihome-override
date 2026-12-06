@@ -156,6 +156,9 @@ proxy_groups = [
 
 # 4. 分流规则（如需放行自己的中转/自建域名，可在此列表顶部追加）
 rules = [
+  'DOMAIN,cable.auth.com,DIRECT',
+  'DOMAIN-SUFFIX,app-site-association.cdn-apple.com,DIRECT',
+  'DOMAIN-SUFFIX,app-site-association.networking.apple,DIRECT',
   'DOMAIN-SUFFIX,anydesk.com,DIRECT',
   'DOMAIN-SUFFIX,anydesk.com.cn,DIRECT',
   'DOMAIN-SUFFIX,net.anydesk.com,DIRECT',
@@ -406,6 +409,13 @@ fake_ip_filter = [
   '+.uu.163.com',
   'ps.res.netease.com',
   '+.pub.3gppnetwork.org',
+  'app-site-association.cdn-apple.com',
+  'app-site-association.networking.apple',
+  '+.push.apple.com',
+  '+.icloud.com',
+  'idmsa.apple.com',
+  'gsa.apple.com',
+  'appleid.apple.com',
   'rule-set:oc-cn-domain'
 ]
 
@@ -436,7 +446,7 @@ value['dns'] = {
   'ipv6' => true,
   'enhanced-mode' => 'fake-ip',
   'fake-ip-range' => '198.18.0.1/16',
-  'fake-ip-range6' => 'fdfe:dcba:9876::1/64',
+  'fake-ip-range6' => '2001:2::1/64',
   'listen' => prev_listen || '0.0.0.0:7874',
   'respect-rules' => false,
   'fake-ip-filter-mode' => 'blacklist',
@@ -469,7 +479,6 @@ value['sniffer'] = {
     '+.media.dssott.com'
   ],
   'skip-domain' => [
-    '+.apple.com',
     'Mijia Cloud',
     'dlg.io.mi.com',
     '+.oray.com',
