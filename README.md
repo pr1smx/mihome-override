@@ -18,11 +18,11 @@
 直接添加远程 JS 覆写链接（建议设置为全局覆写或绑定到指定订阅）：
 
 ```text
-https://raw.githubusercontent.com/u83XtNuWpQcS/mihome-override/main/sparkle-override.js
+https://raw.githubusercontent.com/pr1smx/mihome-override/main/sparkle-override.js
 ```
 
 > 如需代理加速拉取，可使用 jsDelivr：
-> `https://testingcf.jsdelivr.net/gh/u83XtNuWpQcS/mihome-override@main/sparkle-override.js`
+> `https://testingcf.jsdelivr.net/gh/pr1smx/mihome-override@main/sparkle-override.js`
 
 ### 2. OpenClash（OpenWrt）
 
@@ -30,7 +30,7 @@ https://raw.githubusercontent.com/u83XtNuWpQcS/mihome-override/main/sparkle-over
 2. 将 `openclash-overwrite.sh` 的内容复制到脚本编辑框并保存应用；或在路由器 SSH 中直接拉取：
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/u83XtNuWpQcS/mihome-override/main/openclash-overwrite.sh -o /etc/openclash/custom/openclash_custom_overwrite.sh
+curl -fsSL https://raw.githubusercontent.com/pr1smx/mihome-override/main/openclash-overwrite.sh -o /etc/openclash/custom/openclash_custom_overwrite.sh
 chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
 ```
 
@@ -40,6 +40,11 @@ chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
 
 - **零节点泄露**：不写死任何机场/自建节点、服务器域名或控制器密钥。
 - **动态地区分组**：自动读取订阅中的 `proxies`，按名称归类为美国、日本、香港、台湾、狮城、韩国及其他节点（`url-test`，间隔 300s，容差 50ms）；无对应节点的地区不会创建空分组。
-- **AI / TikTok 避开香港**：`🤖 ChatGPT`、`🤖 Copilot`、`🤖 AI服务`、`🎶 TikTok`、`🤖 苹果AI服务` 策略组优先使用非香港地区节点。
-- **Fake-IP + 规则分流**：内置完整 Fake-IP 黑名单过滤（含 `oc-cn-domain`）、Aethersailor 规则集、Apple APNs、流媒体/游戏/AI/社交媒体精细分流与域名嗅探。
+- **精简策略组设计**：
+  - `🤖 AI服务` 汇总 OpenAI、Gemini、Antigravity（反重力）、Apple Intelligence（`category-ai-!cn` / `openai` / `antigravity` / `apple-intelligence`），并优先避开香港地区节点。
+  - `🎥 流媒体` 统一合并 YouTube / AppleTV+ / Netflix / Disney+ / HBO / PrimeVideo / Emby / Spotify / Bahamut / TikTok / 国外媒体。
+  - Apple APNs（含收窄后的 `push-apple.com.akadns.net` 与 9 条 IP 段）与苹果下载更新规则直接前置直连，不占用独立策略组；`🍎 苹果服务` 默认直连。
+  - `🔀 非标端口` 默认直连，移除冗余的 `🐟 遵循规则` 中转组。
+- **新版 MRS 二进制规则集**：全面升级为 Aethersailor 新版 `*_Domain.mrs` + `*_IP.mrs`（`no-resolve`）+ `Custom_Direct_Classical_Port.yaml`，其中 `Custom_Direct_Domain.mrs` 每 30 分钟自动更新，加载更快、占用内存更低；移除已弃用的 `google-cn` 与 `Copilot` 分流。
+- **完善 Fake-IP 过滤**：内置完整 Fake-IP 黑名单过滤（含 `oc-cn-domain`），补全 Apple APNs / Passkey / AASA 的 CNAME 域名（如 `+.push-apple.com.akadns.net`、`+.courier-push-apple.com.akadns.net`、`+.apple.com.edgekey.net`、`init-p01md.apple.com`、`bag.itunes.apple.com`），避免设备离开 Wi-Fi 后推送连接卡在 Fake-IP 上；同时移除了 `proxy.golang.org`、`stun.l.google.com`、`+.nflxvideo.net`、`+.media.dssott.com` 等海外域名以免经国内 DNS 解析。
 - **本地补充自建域名**：如需给个人自建/中转服务器域名加直连规则，请在本地客户端的规则或脚本顶部 `CUSTOM_DIRECT_RULES` / `rules` 自行追加，勿上传至公开仓库。
