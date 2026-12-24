@@ -41,7 +41,7 @@ chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
 - **零节点泄露**：不写死任何机场/自建节点、服务器域名或控制器密钥。
 - **动态地区分组**：自动读取订阅中的 `proxies`，按名称归类为美国、日本、香港、台湾、狮城、韩国及其他节点（`url-test`，间隔 300s，容差 50ms）；无对应节点的地区不会创建空分组。
 - **精简策略组设计**：
-  - `🤖 AI服务` 汇总 OpenAI、Gemini、Antigravity（反重力）、Apple Intelligence（`category-ai-!cn` / `openai` / `antigravity` / `apple-intelligence`），并优先避开香港地区节点。
+  - `🤖 AI服务` 汇总 OpenAI、Gemini、Antigravity（反重力）、Apple Intelligence（`category-ai-!cn` / `openai` / `antigravity` / `apple-intelligence`），并内置 ChatGPT iOS 登录与 Apple Intelligence 防回退规则（`stun.cloudflare.com`、`challenges.cloudflare.com`、`attester.gateway.icloud.com`、`mask-api.icloud.com`、`mask.icloud.com`、`apple-relay.cloudflare.com` 及 `gs-loc-cn` / `gspe35-ssl` / `configuration.ls` / `smp-device-content` / `guzzoni` / `smoot` / PCC / `siri` 等域名与关键字），优先避开香港地区节点；普通 Apple 下载更新与 iCloud 基础网关保持直连。
   - `🎥 流媒体` 统一合并 YouTube / AppleTV+ / Netflix / Disney+ / HBO / PrimeVideo / Emby / Spotify / Bahamut / TikTok / 国外媒体。
   - Apple APNs（含收窄后的 `push-apple.com.akadns.net` 与 9 条 IP 段）与苹果下载更新规则直接前置直连，不占用独立策略组；`🍎 苹果服务` 默认直连。
   - `🔀 非标端口` 默认直连，移除冗余的 `🐟 遵循规则` 中转组。
