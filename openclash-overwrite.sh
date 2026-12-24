@@ -219,6 +219,7 @@ rules = [
   'DOMAIN,mesu.apple.com,🎯 全球直连',
   'DOMAIN,appldnld.apple.com,🎯 全球直连',
   'DOMAIN,appldnld.g.aaplimg.com,🎯 全球直连',
+  'DOMAIN-SUFFIX,safebrowsing.apple,🚀 手动选择',
   'GEOSITE,apple,🍎 苹果服务',
   'GEOSITE,microsoft,Ⓜ️ 微软服务',
   'GEOSITE,googlefcm,🚀 手动选择',
