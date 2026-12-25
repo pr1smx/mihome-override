@@ -8,6 +8,7 @@
 | :--- | :--- | :--- |
 | `sparkle-override.js` | **Sparkle（原 Mihomo Party）** / Clash Verge Rev / Clash Nyanpasu | JavaScript 覆写脚本（`function main(config)`） |
 | `openclash-overwrite.sh` | **OpenClash（OpenWrt 软路由）** | 开发者选项自定义覆写脚本（Shell + Ruby） |
+| `shadowrocket.conf` | **Shadowrocket（iOS 小火箭）** | 远程配置文件，内置 Apple Intelligence / Siri / ChatGPT 扩展分流与苹果下载直连 |
 
 ---
 
@@ -33,6 +34,17 @@ https://raw.githubusercontent.com/pr1smx/mihome-override/main/sparkle-override.j
 curl -fsSL https://raw.githubusercontent.com/pr1smx/mihome-override/main/openclash-overwrite.sh -o /etc/openclash/custom/openclash_custom_overwrite.sh
 chmod +x /etc/openclash/custom/openclash_custom_overwrite.sh
 ```
+
+### 3. Shadowrocket（iOS 小火箭）
+
+在 Shadowrocket → **配置** → 右上角 `+` → 粘贴下方远程配置链接下载并启用：
+
+```text
+https://raw.githubusercontent.com/pr1smx/mihome-override/main/shadowrocket.conf
+```
+
+> 如需国内直连加速拉取，可使用 jsDelivr：
+> `https://testingcf.jsdelivr.net/gh/pr1smx/mihome-override@main/shadowrocket.conf`
 
 ---
 
